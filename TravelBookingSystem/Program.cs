@@ -1,3 +1,4 @@
+
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using TravelBookingSystem.Data;
@@ -35,6 +36,7 @@ builder.Services
     .AddRoles<IdentityRole>()
     .AddEntityFrameworkStores<ApplicationDbContext>();
 
+// Configure application cookies
 builder.Services.ConfigureApplicationCookie(options =>
 {
     options.Cookie.HttpOnly = true;
@@ -42,6 +44,7 @@ builder.Services.ConfigureApplicationCookie(options =>
     options.Cookie.SameSite = SameSiteMode.Lax;
 });
 
+// Configure antiforgery
 builder.Services.AddAntiforgery(options =>
 {
     options.HeaderName = "X-CSRF-TOKEN";
@@ -50,22 +53,25 @@ builder.Services.AddAntiforgery(options =>
     options.Cookie.SameSite = SameSiteMode.Lax;
 });
 
+// Configure authorization
 builder.Services.AddAuthorization(options =>
     options.AddPolicy("CookieSession", policy => policy
         .AddAuthenticationSchemes(IdentityConstants.ApplicationScheme)
         .RequireAuthenticatedUser()));
 
+// Register hosted services
 builder.Services.AddHostedService<RoleSeedingService>();
 
-// Add services to the container.
+// Register application services
+builder.Services.AddScoped<BookingService>();
 
+// Add controllers and OpenAPI
 builder.Services.AddControllers();
-// Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
 
 var app = builder.Build();
 
-// Configure the HTTP request pipeline.
+// Configure HTTP request pipeline
 if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
@@ -76,9 +82,12 @@ app.UseHttpsRedirection();
 app.UseAuthentication();
 app.UseAuthorization();
 
+// Map API endpoints
 app.MapControllers();
+app.MapIdentityApi<ApplicationUser>();
 
 app.Run();
 
-// Allows the integration tests to host the API with an isolated test database.
+// Allows integration tests to host the API
+// with an isolated test database.
 public partial class Program { }
