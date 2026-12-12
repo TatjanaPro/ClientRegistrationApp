@@ -4,3 +4,67 @@ GET {{TravelBookingSystem_HostAddress}}/weatherforecast/
 Accept: application/json
 
 ###
+
+# Browse active, upcoming travels (all filters optional)
+GET {{TravelBookingSystem_HostAddress}}/api/travels?search=Paris&travelType=City&minPrice=100&maxPrice=1000&startFrom=2027-01-01&startTo=2027-12-31&page=1&pageSize=20
+Accept: application/json
+
+###
+
+# Single travel
+GET {{TravelBookingSystem_HostAddress}}/api/travels/1
+Accept: application/json
+
+###
+
+# ---- Admin (requires an Admin cookie session: POST /api/auth/login?useSessionCookies=true,
+# ---- then GET /api/auth/antiforgery and put requestToken into @csrf) ----
+@csrf = paste-request-token-here
+
+GET {{TravelBookingSystem_HostAddress}}/api/admin/travels?page=1&pageSize=20
+Accept: application/json
+
+###
+
+POST {{TravelBookingSystem_HostAddress}}/api/admin/travels
+Content-Type: application/json
+X-CSRF-TOKEN: {{csrf}}
+
+{
+  "title": "Riga Weekend",
+  "destination": "Riga",
+  "description": "Old town and the Central Market.",
+  "travelType": "City",
+  "startDate": "2027-05-01",
+  "endDate": "2027-05-04",
+  "pricePerPerson": 349.99,
+  "capacity": 12,
+  "imageUrl": "https://example.com/riga.jpg",
+  "isActive": true
+}
+
+###
+
+PUT {{TravelBookingSystem_HostAddress}}/api/admin/travels/1
+Content-Type: application/json
+X-CSRF-TOKEN: {{csrf}}
+
+{
+  "title": "Riga Long Weekend",
+  "destination": "Riga",
+  "description": "Old town and the Central Market.",
+  "travelType": "City",
+  "startDate": "2027-05-01",
+  "endDate": "2027-05-05",
+  "pricePerPerson": 399.00,
+  "capacity": 12,
+  "imageUrl": "https://example.com/riga.jpg",
+  "isActive": true
+}
+
+###
+
+DELETE {{TravelBookingSystem_HostAddress}}/api/admin/travels/1
+X-CSRF-TOKEN: {{csrf}}
+
+###
