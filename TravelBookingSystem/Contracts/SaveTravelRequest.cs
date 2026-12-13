@@ -27,7 +27,7 @@ public sealed class SaveTravelRequest : IValidatableObject
     [Required]
     public DateTime? EndDate { get; init; }
 
-    [Required, Range(typeof(decimal), "0.01", "99999999.99")]
+    [Required, Range(typeof(decimal), "0.01", "99999999.99", ParseLimitsInInvariantCulture = true)]
     public decimal? PricePerPerson { get; init; }
 
     [Required, Range(1, MaxCapacity)]
