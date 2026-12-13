@@ -14,12 +14,53 @@
         </p>
     </div>
 
-    @if (Model.Travels.Any())
+    <form method="get" class="card card-body shadow-sm mb-4">
+        <div asp-validation-summary="All" class="text-danger" role="alert"></div>
+        <div class="row g-3">
+            <div class="col-md-6">
+                <label asp-for="Filter.Destination" class="form-label">Destination</label>
+                <input asp-for="Filter.Destination" class="form-control" placeholder="Search by destination" maxlength="300" />
+            </div>
+            <div class="col-md-6">
+                <label asp-for="Filter.TravelType" class="form-label">Travel type</label>
+                <select asp-for="Filter.TravelType" class="form-select">
+                    <option value="">All Types</option>
+                    @foreach (var type in Model.TravelTypes)
+                    {
+                        <option value="@type">@type</option>
+                    }
+                </select>
+            </div>
+            <div class="col-md-3">
+                <label asp-for="Filter.MinPrice" class="form-label">Minimum price (€)</label>
+                <input asp-for="Filter.MinPrice" type="number" step="0.01" min="0" class="form-control" />
+            </div>
+            <div class="col-md-3">
+                <label asp-for="Filter.MaxPrice" class="form-label">Maximum price (€)</label>
+                <input asp-for="Filter.MaxPrice" type="number" step="0.01" min="0" class="form-control" />
+            </div>
+            <div class="col-md-3">
+                <label asp-for="Filter.StartFrom" class="form-label">Earliest departure</label>
+                <input asp-for="Filter.StartFrom" type="date" class="form-control" />
+            </div>
+            <div class="col-md-3">
+                <label asp-for="Filter.StartTo" class="form-label">Latest departure</label>
+                <input asp-for="Filter.StartTo" type="date" class="form-control" />
+            </div>
+        </div>
+        <div class="d-flex gap-2 mt-3">
+            <button type="submit" class="btn btn-primary">Search Travels</button>
+            <a asp-page="/Travels/Index" class="btn btn-outline-secondary">Clear Filters</a>
+        </div>
+    </form>
+
+    @if (Model.Offers.Any())
     {
         <div class="row g-4">
 
-            @foreach (var travel in Model.Travels)
+            @foreach (var offer in Model.Offers)
             {
+                var travel = offer.Travel;
                 <div class="col-md-6 col-lg-4">
 
                     <div class="card h-100 shadow-sm">
@@ -69,7 +110,11 @@
                                 </h4>
 
                                 <p class="text-muted">
-                                    Available places: @travel.Capacity
+                                    Available places: @offer.AvailablePlaces
+                                    @if (offer.AvailablePlaces == 0)
+                                    {
+                                        <span class="badge bg-secondary">Fully Booked</span>
+                                    }
                                 </p>
 
                                 <a asp-page="/Travels/Details/Index"
@@ -88,13 +133,20 @@
 
         </div>
     }
-    else
+    else if (ViewData.ModelState.IsValid)
     {
         <div class="alert alert-info text-center">
-            <h5>No travels available</h5>
-            <p class="mb-0">
-                There are currently no active travel offers.
-            </p>
+            @if (!Model.HasUpcomingTravels)
+            {
+                <h5>No travels available</h5>
+                <p class="mb-0">There are currently no active upcoming travel offers.</p>
+            }
+            else
+            {
+                <h5>No travels match your filters</h5>
+                <p>Try a different destination, price or date range.</p>
+                <a asp-page="/Travels/Index" class="btn btn-outline-primary">Clear Filters</a>
+            }
         </div>
     }
 

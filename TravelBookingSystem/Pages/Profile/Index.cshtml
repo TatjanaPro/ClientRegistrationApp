@@ -9,7 +9,7 @@
     <div class="text-center mb-5">
         <h1 class="fw-bold">My Profile</h1>
         <p class="text-muted">
-            Manage your personal information and view your bookings.
+            View your personal information.
         </p>
     </div>
 
@@ -61,51 +61,7 @@
                 </div>
             </div>
 
-            <div class="card shadow-sm mt-4">
-                <div class="card-body p-4">
-                    <h4 class="fw-bold mb-3">My Bookings</h4>
-
-                    @if (Model.MyBookings.Any())
-                    {
-                        @foreach (var booking in Model.MyBookings)
-                        {
-                            <div class="border rounded p-3 mb-3">
-                                <div class="d-flex justify-content-between
-                                    align-items-center mb-2">
-                                    <h5 class="fw-bold mb-0">
-                                        Booking #@booking.BookingNumber
-                                    </h5>
-
-                                    <span class="badge bg-primary">
-                                        @booking.Status
-                                    </span>
-                                </div>
-
-                                <p class="mb-1">
-                                    <strong>Booking Number:</strong>
-                                    @booking.BookingNumber
-                                </p>
-
-                                <p class="mb-1">
-                                    <strong>Total Price:</strong>
-                                    @booking.TotalPrice.ToString("0.00") €
-                                </p>
-
-                                <p class="mb-0">
-                                    <strong>Booking Date:</strong>
-                                    @booking.CreatedAt.ToLocalTime().ToString("dd.MM.yyyy")
-                                </p>
-                            </div>
-                        }
-                    }
-                    else
-                    {
-                        <div class="alert alert-info mb-0">
-                            You don't have any bookings yet.
-                        </div>
-                    }
-                </div>
-            </div>
+            <a asp-page="/Bookings/Index" class="btn btn-primary mt-4">View My Bookings</a>
         </div>
     </div>
 </div>

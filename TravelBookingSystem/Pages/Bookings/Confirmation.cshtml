@@ -1,0 +1,28 @@
+@page "{id:int}"
+@model TravelBookingSystem.Pages.Bookings.ConfirmationModel
+@{
+    ViewData["Title"] = "Booking Confirmation";
+}
+<div class="row justify-content-center my-4"><div class="col-lg-8">
+    <h1 class="fw-bold">Booking saved</h1>
+    <div class="alert alert-success">Your reservation has been saved. Current status: @Model.Booking.Status.</div>
+    <div class="card card-body shadow-sm">
+        <h2 class="fs-4">@Model.Booking.Travel.Title</h2>
+        <p>Booking reference: <strong>@Model.Booking.BookingNumber</strong></p>
+        <p>@Model.Booking.Travel.Destination</p>
+        <p>@Model.Booking.Travel.StartDate.ToString("dd.MM.yyyy") – @Model.Booking.Travel.EndDate.ToString("dd.MM.yyyy")</p>
+        <p>Passengers: @Model.Booking.PersonCount</p>
+        <h3 class="fs-5">Travellers</h3>
+        <ul>
+            @foreach (var traveller in Model.Booking.Travellers.OrderBy(t => t.Id))
+            {
+                <li>@traveller.FirstName @traveller.LastName — @traveller.DateOfBirth.ToString("dd.MM.yyyy")</li>
+            }
+        </ul>
+        <p class="fs-4 fw-bold">Total: @Model.Booking.TotalPrice.ToString("0.00") €</p>
+    </div>
+    <div class="d-flex gap-2 mt-4">
+        <a asp-page="/Bookings/Index" class="btn btn-primary">My Bookings</a>
+        <a asp-page="/Travels/Index" class="btn btn-outline-secondary">Travel Catalog</a>
+    </div>
+</div></div>

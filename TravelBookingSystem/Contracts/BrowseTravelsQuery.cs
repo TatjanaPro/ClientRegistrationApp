@@ -23,10 +23,10 @@ public sealed class BrowseTravelsQuery : IValidatableObject
     /// <summary>Latest start date (inclusive, whole day).</summary>
     public DateTime? StartTo { get; set; }
 
-    [Range(typeof(decimal), "0", "99999999")]
+    [Range(typeof(decimal), "0", "99999999.99", ParseLimitsInInvariantCulture = true)]
     public decimal? MinPrice { get; set; }
 
-    [Range(typeof(decimal), "0", "99999999")]
+    [Range(typeof(decimal), "0", "99999999.99", ParseLimitsInInvariantCulture = true)]
     public decimal? MaxPrice { get; set; }
 
     [Range(1, 10_000)]
