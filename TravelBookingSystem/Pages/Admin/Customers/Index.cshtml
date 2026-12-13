@@ -1,0 +1,61 @@
+﻿@page
+@model TravelBookingSystem.Pages.Admin.Customers.Index.IndexModel
+
+@{
+    ViewData["Title"] = "Manage Customers";
+}
+
+<div class="container mt-5 mb-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h1 class="fw-bold">Manage Customers</h1>
+            <p class="text-muted">View registered customers.</p>
+        </div>
+
+        <a asp-page="/Admin/Index" class="btn btn-outline-secondary">
+            Back to Dashboard
+        </a>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-body">
+            @if (Model.Customers.Any())
+            {
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle">
+                        <thead>
+                            <tr>
+                                <th>First Name</th>
+                                <th>Last Name</th>
+                                <th>Email</th>
+                                <th>Phone Number</th>
+                                <th>Registration Date</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var customer in Model.Customers)
+                            {
+                                <tr>
+                                    <td>@customer.FirstName</td>
+                                    <td>@customer.LastName</td>
+                                    <td>@customer.Email</td>
+                                    <td>@(customer.PhoneNumber ?? "-")</td>
+                                    <td>@customer.CreatedAt.ToString("dd.MM.yyyy")</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+            else
+            {
+                <div class="text-center py-5">
+                    <h5>No customers found</h5>
+                    <p class="text-muted">
+                        There are currently no registered customers.
+                    </p>
+                </div>
+            }
+        </div>
+    </div>
+</div>

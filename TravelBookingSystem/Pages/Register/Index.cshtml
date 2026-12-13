@@ -1,0 +1,107 @@
+﻿@page
+@model TravelBookingSystem.Pages.Register.IndexModel
+
+@{
+    ViewData["Title"] = "Register";
+}
+
+<div class="container mt-5 mb-5">
+    <div class="row justify-content-center">
+        <div class="col-md-7 col-lg-6">
+            <div class="card shadow-sm border-0">
+                <div class="card-body p-4 p-md-5">
+
+                    <div class="text-center mb-4">
+                        <h1 class="fw-bold">Create an Account</h1>
+                        <p class="text-muted">
+                            Join us and start planning your next adventure.
+                        </p>
+                    </div>
+
+                    <form method="post">
+                        <div asp-validation-summary="All"
+                             class="text-danger mb-3">
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Input.FirstName"
+                                   class="form-label fw-bold">
+                                First Name
+                            </label>
+                            <input asp-for="Input.FirstName"
+                                   class="form-control"
+                                   placeholder="Enter your first name" />
+                            <span asp-validation-for="Input.FirstName"
+                                  class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Input.LastName"
+                                   class="form-label fw-bold">
+                                Last Name
+                            </label>
+                            <input asp-for="Input.LastName"
+                                   class="form-control"
+                                   placeholder="Enter your last name" />
+                            <span asp-validation-for="Input.LastName"
+                                  class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Input.Email"
+                                   class="form-label fw-bold">
+                                Email Address
+                            </label>
+                            <input asp-for="Input.Email"
+                                   class="form-control"
+                                   placeholder="Enter your email" />
+                            <span asp-validation-for="Input.Email"
+                                  class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Input.Password"
+                                   class="form-label fw-bold">
+                                Password
+                            </label>
+                            <input asp-for="Input.Password"
+                                   class="form-control"
+                                   placeholder="Create a password" />
+                            <span asp-validation-for="Input.Password"
+                                  class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Input.ConfirmPassword"
+                                   class="form-label fw-bold">
+                                Confirm Password
+                            </label>
+                            <input asp-for="Input.ConfirmPassword"
+                                   class="form-control"
+                                   placeholder="Confirm your password" />
+                            <span asp-validation-for="Input.ConfirmPassword"
+                                  class="text-danger"></span>
+                        </div>
+
+                        <div class="d-grid mt-4">
+                            <button type="submit"
+                                    class="btn btn-primary btn-lg">
+                                Create Account
+                            </button>
+                        </div>
+                    </form>
+
+                    <div class="text-center mt-4">
+                        <p class="mb-0">
+                            Already have an account?
+                            <a asp-page="/Login/Index">
+                                Login here
+                            </a>
+                        </p>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

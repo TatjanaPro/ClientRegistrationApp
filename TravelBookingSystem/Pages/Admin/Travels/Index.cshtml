@@ -1,0 +1,101 @@
+﻿@page
+@model TravelBookingSystem.Pages.Admin.Travels.IndexModel
+
+@{
+    ViewData["Title"] = "Manage Travels";
+}
+
+<div class="container mt-5">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h1 class="fw-bold">Manage Travels</h1>
+            <p class="text-muted">
+                Add, edit and manage travel offers.
+            </p>
+        </div>
+
+        <a href="/Admin/Travels/Create"
+           class="btn btn-primary">
+            + Add New Travel
+        </a>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-body">
+
+            <h5 class="card-title mb-3">Travel Offers</h5>
+
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Title</th>
+                            <th>Destination</th>
+                            <th>Travel Type</th>
+                            <th>Start Date</th>
+                            <th>End Date</th>
+                            <th>Price</th>
+                            <th>Capacity</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        @if (Model.Travels.Any())
+                        {
+                            @foreach (var travel in Model.Travels)
+                            {
+                                <tr>
+                                    <td>@travel.Title</td>
+                                    <td>@travel.Destination</td>
+                                    <td>@travel.TravelType</td>
+                                    <td>@travel.StartDate.ToString("dd.MM.yyyy")</td>
+                                    <td>@travel.EndDate.ToString("dd.MM.yyyy")</td>
+                                    <td>@travel.PricePerPerson.ToString("0.00") €</td>
+                                    <td>@travel.Capacity</td>
+                                    <td>
+                                        <div class="d-flex gap-2">
+                                            <a href="/Admin/Travels/Edit/@travel.Id"
+                                               class="btn btn-sm btn-outline-primary">
+                                                Edit
+                                            </a>
+
+                                            <form method="post"
+                                                  asp-page-handler="Delete"
+                                                  asp-route-id="@travel.Id"
+                                                  onsubmit="return confirm('Are you sure you want to delete this travel?');">
+                                                <button type="submit"
+                                                        class="btn btn-sm btn-outline-danger">
+                                                    Delete
+                                                </button>
+                                            </form>
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                        }
+                        else
+                        {
+                            <tr>
+                                <td colspan="8"
+                                    class="text-center text-muted py-4">
+                                    No travel offers available yet.
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="mt-4">
+        <a asp-page="/Admin/Index"
+           class="btn btn-outline-secondary">
+            Back to Dashboard
+        </a>
+    </div>
+
+</div>

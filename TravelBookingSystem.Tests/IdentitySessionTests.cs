@@ -1,13 +1,14 @@
-using System.Net;
-using System.Net.Http.Json;
-using System.Text.Json;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.BearerToken;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Routing;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Options;
+using System.Net;
+using System.Net.Http.Json;
+using System.Text.Json;
 using TravelBookingSystem.Data;
 using TravelBookingSystem.Models;
 using TravelBookingSystem.Services;
@@ -29,7 +30,9 @@ public sealed class IdentitySessionTests
     {
         using var factory = new RegistrationFactory();
         using var client = factory.CreateClient();
-        var seeder = new RoleSeedingService(factory.Services.GetRequiredService<IServiceScopeFactory>());
+        var seeder = new RoleSeedingService(
+        factory.Services.GetRequiredService<IServiceScopeFactory>(),
+        factory.Services.GetRequiredService<IConfiguration>());
         await seeder.StartAsync(default);
         using var scope = factory.Services.CreateScope();
         var db = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
