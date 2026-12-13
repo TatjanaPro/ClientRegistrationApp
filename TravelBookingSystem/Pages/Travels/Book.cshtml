@@ -1,0 +1,60 @@
+@page
+@model TravelBookingSystem.Pages.Travels.BookModel
+@{
+    ViewData["Title"] = "Book Travel";
+}
+<div class="row justify-content-center my-4">
+    <div class="col-lg-8">
+        <h1 class="fw-bold">Book @Model.Travel.Title</h1>
+        <div class="card shadow-sm mb-4"><div class="card-body">
+            <p>@Model.Travel.Destination</p>
+            <p>@Model.Travel.StartDate.ToString("dd.MM.yyyy") – @Model.Travel.EndDate.ToString("dd.MM.yyyy")</p>
+            <p>Price per person: @Model.Travel.PricePerPerson.ToString("0.00") €</p>
+            <p>Available places: <strong>@Model.AvailablePlaces</strong></p>
+        </div></div>
+        <div asp-validation-summary="All" class="text-danger" role="alert"></div>
+        <form method="get" class="card card-body mb-4">
+            <input type="hidden" name="id" value="@Model.Id" />
+            <label asp-for="PersonCount" class="form-label">Number of passengers</label>
+            <input asp-for="PersonCount" type="number" min="1" max="@Math.Min(100, Model.AvailablePlaces)" class="form-control" />
+            <button type="submit" class="btn btn-outline-primary mt-3" disabled="@(Model.AvailablePlaces == 0)">Update passengers and total</button>
+        </form>
+        @if (Model.AvailablePlaces == 0)
+        {
+            <div class="alert alert-info">This travel is fully booked.</div>
+        }
+        @if (Model.PersonCount is >= 1 and <= 100 && Model.AvailablePlaces > 0)
+        {
+            <form method="post">
+                <input type="hidden" asp-for="Id" />
+                <input type="hidden" asp-for="PersonCount" />
+                @for (var i = 0; i < Model.PersonCount; i++)
+                {
+                    <fieldset class="card card-body shadow-sm mb-3">
+                        <legend class="fs-5">Traveller @(i + 1)</legend>
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label asp-for="Travellers[i].FirstName" class="form-label">First name</label>
+                                <input asp-for="Travellers[i].FirstName" class="form-control" maxlength="100" required />
+                                <span asp-validation-for="Travellers[i].FirstName" class="text-danger"></span>
+                            </div>
+                            <div class="col-md-6">
+                                <label asp-for="Travellers[i].LastName" class="form-label">Last name</label>
+                                <input asp-for="Travellers[i].LastName" class="form-control" maxlength="100" required />
+                                <span asp-validation-for="Travellers[i].LastName" class="text-danger"></span>
+                            </div>
+                            <div class="col-md-6">
+                                <label asp-for="Travellers[i].DateOfBirth" class="form-label">Date of birth</label>
+                                <input asp-for="Travellers[i].DateOfBirth" type="date" min="1900-01-01" max="@DateTime.UtcNow.ToString("yyyy-MM-dd")" class="form-control" required />
+                                <span asp-validation-for="Travellers[i].DateOfBirth" class="text-danger"></span>
+                            </div>
+                        </div>
+                    </fieldset>
+                }
+                <p class="fs-4 fw-bold">Total: @Model.TotalPrice.ToString("0.00") €</p>
+                <button type="submit" class="btn btn-primary btn-lg" disabled="@(Model.PersonCount > Model.AvailablePlaces)">Confirm booking</button>
+            </form>
+        }
+        <a asp-page="/Travels/Index" class="btn btn-outline-secondary mt-3">Back to Travels</a>
+    </div>
+</div>

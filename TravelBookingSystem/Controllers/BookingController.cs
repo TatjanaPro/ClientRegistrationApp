@@ -148,23 +148,18 @@ public class BookingsController : ControllerBase
         if (string.IsNullOrEmpty(userId))
             return Unauthorized();
 
-        var booking = await _context.Bookings
-            .FirstOrDefaultAsync(
-                b => b.Id == id && b.UserId == userId,
-                cancellationToken);
-
-        if (booking == null)
+        Booking? booking;
+        try
+        {
+            booking = await _bookingService.CancelBookingAsync(userId, id, cancellationToken);
+        }
+        catch (InvalidOperationException exception) when (exception.Message is
+            "Booking is already cancelled." or "Completed bookings cannot be cancelled.")
+        {
+            return BadRequest(new { message = exception.Message });
+        }
+        if (booking is null)
             return NotFound(new { message = "Booking not found." });
-
-        if (booking.Status == BookingStatus.Cancelled)
-            return BadRequest(new { message = "Booking is already cancelled." });
-
-        if (booking.Status == BookingStatus.Completed)
-            return BadRequest(new { message = "Completed bookings cannot be cancelled." });
-
-        booking.Status = BookingStatus.Cancelled;
-
-        await _context.SaveChangesAsync(cancellationToken);
 
         return Ok(new
         {

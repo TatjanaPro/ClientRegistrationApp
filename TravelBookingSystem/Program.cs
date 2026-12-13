@@ -67,6 +67,7 @@ builder.Services.AddHostedService<RoleSeedingService>();
 
 // Register application services
 builder.Services.AddScoped<BookingService>();
+builder.Services.AddScoped<ProfileService>();
 
 // Add controllers and OpenAPI
 builder.Services.AddControllers();

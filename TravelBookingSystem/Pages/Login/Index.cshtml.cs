@@ -18,6 +18,9 @@ public class IndexModel : PageModel
     [BindProperty]
     public LoginInput Input { get; set; } = new();
 
+    [BindProperty(SupportsGet = true)]
+    public string? ReturnUrl { get; set; }
+
     public class LoginInput
     {
         [Required(ErrorMessage = "Email is required.")]
@@ -48,6 +51,8 @@ public class IndexModel : PageModel
 
         if(result.Succeeded)
 {
+            if (!string.IsNullOrEmpty(ReturnUrl) && Url.IsLocalUrl(ReturnUrl))
+                return LocalRedirect(ReturnUrl);
             if (await _signInManager.UserManager.IsInRoleAsync(
                 await _signInManager.UserManager.FindByEmailAsync(Input.Email) ?? throw new InvalidOperationException(),
                 "Admin"))

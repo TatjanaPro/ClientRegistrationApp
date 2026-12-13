@@ -61,6 +61,16 @@
                     @if (User.Identity?.IsAuthenticated == true)
                     {
                         <li class="nav-item">
+                            <a class="nav-link" asp-page="/Bookings/Index">My Bookings</a>
+                        </li>
+                        @if (User.IsInRole("Admin"))
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link" asp-page="/Admin/Index">Admin Dashboard</a>
+                            </li>
+                        }
+
+                        <li class="nav-item">
                             <a class="nav-link" href="/Profile">My Profile</a>
                         </li>
 

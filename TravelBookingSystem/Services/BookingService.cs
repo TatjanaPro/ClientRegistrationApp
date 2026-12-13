@@ -1,5 +1,7 @@
 
 using System.Data;
+using System.ComponentModel.DataAnnotations;
+using TravelBookingSystem.Contracts;
 using Microsoft.EntityFrameworkCore;
 using TravelBookingSystem.Data;
 using TravelBookingSystem.Models;
@@ -80,9 +82,25 @@ public class BookingService
         int personCount,
         CancellationToken cancellationToken = default)
     {
+        return await CreateBookingCoreAsync(userId, travelId, personCount, null, cancellationToken);
+    }
+
+    public Task<Booking> CreateBookingWithTravellersAsync(string userId, int travelId,
+        int personCount, IReadOnlyList<BookingTravellerInput> travellers,
+        CancellationToken cancellationToken = default)
+    {
+        if (personCount < 1 || personCount > 100 || travellers.Count != personCount)
+            throw new ArgumentException("Provide traveller information for every passenger.");
+        foreach (var traveller in travellers)
+            Validator.ValidateObject(traveller, new ValidationContext(traveller), true);
+        return CreateBookingCoreAsync(userId, travelId, personCount, travellers, cancellationToken);
+    }
+
+    private async Task<Booking> CreateBookingCoreAsync(string userId, int travelId, int personCount,
+        IReadOnlyList<BookingTravellerInput>? travellers, CancellationToken cancellationToken)
+    {
         if (personCount < 1 || personCount > 100)
-            throw new ArgumentOutOfRangeException(
-                nameof(personCount));
+            throw new ArgumentOutOfRangeException(nameof(personCount));
 
         // Serializable transaction protects capacity check
         using var transaction =
@@ -131,6 +149,18 @@ public class BookingService
             Status = BookingStatus.Pending,
             CreatedAt = DateTime.UtcNow
         };
+
+        if (travellers is not null)
+        {
+            if (travel.StartDate.Date < DateTime.UtcNow.Date)
+                throw new InvalidOperationException("This travel has already started.");
+            foreach (var traveller in travellers)
+                booking.Travellers.Add(new Traveller
+                {
+                    FirstName = traveller.FirstName.Trim(), LastName = traveller.LastName.Trim(),
+                    DateOfBirth = traveller.DateOfBirth!.Value.Date
+                });
+        }
 
         _context.Bookings.Add(booking);
 
@@ -229,6 +259,28 @@ public class BookingService
         await _context.SaveChangesAsync(cancellationToken);
         await transaction.CommitAsync(cancellationToken);
 
+        return booking;
+    }
+
+    public static bool CanCancel(BookingStatus status) =>
+        status is BookingStatus.Pending or BookingStatus.Confirmed;
+
+    public async Task<Booking?> CancelBookingAsync(string userId, int bookingId,
+        CancellationToken cancellationToken = default)
+    {
+        await using var transaction = await _context.Database.BeginTransactionAsync(
+            IsolationLevel.Serializable, cancellationToken);
+        var booking = await _context.Bookings.FirstOrDefaultAsync(
+            b => b.Id == bookingId && b.UserId == userId, cancellationToken);
+        if (booking is null) return null;
+        if (booking.Status == BookingStatus.Cancelled)
+            throw new InvalidOperationException("Booking is already cancelled.");
+        if (!CanCancel(booking.Status))
+            throw new InvalidOperationException("Completed bookings cannot be cancelled.");
+        booking.Status = BookingStatus.Cancelled;
+        await _context.SaveChangesAsync(cancellationToken);
+        await transaction.CommitAsync(cancellationToken);
+        // Availability already excludes cancelled bookings; no capacity counter is changed.
         return booking;
     }
 

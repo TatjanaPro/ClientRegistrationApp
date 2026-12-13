@@ -31,8 +31,7 @@ public sealed class IdentitySessionTests
         using var factory = new RegistrationFactory();
         using var client = factory.CreateClient();
         var seeder = new RoleSeedingService(
-        factory.Services.GetRequiredService<IServiceScopeFactory>(),
-        factory.Services.GetRequiredService<IConfiguration>());
+        factory.Services.GetRequiredService<IServiceScopeFactory>());
         await seeder.StartAsync(default);
         using var scope = factory.Services.CreateScope();
         var db = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();

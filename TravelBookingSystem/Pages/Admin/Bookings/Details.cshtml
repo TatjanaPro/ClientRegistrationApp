@@ -1,0 +1,46 @@
+@page "{id:int}"
+@model TravelBookingSystem.Pages.Admin.Bookings.DetailsModel
+@{
+    ViewData["Title"] = "Manage Booking";
+}
+<div class="row justify-content-center my-4"><div class="col-lg-9">
+    <h1 class="fw-bold">Booking @Model.Booking.BookingNumber</h1>
+    @if (!string.IsNullOrEmpty(Model.StatusMessage))
+    {
+        <div class="alert alert-success" role="status">@Model.StatusMessage</div>
+    }
+    <div asp-validation-summary="All" class="text-danger" role="alert"></div>
+    <div class="card card-body shadow-sm mb-4">
+        <p>Status: <span class="badge bg-primary">@Model.Booking.Status</span></p>
+        <p>Booking created: @Model.Booking.CreatedAt.ToLocalTime().ToString("dd.MM.yyyy")</p>
+        <h2 class="fs-4">Customer</h2>
+        <p>@Model.Booking.User.FirstName @Model.Booking.User.LastName<br />@Model.Booking.User.Email</p>
+        <p>Phone: @(Model.Booking.User.PhoneNumber ?? "Not provided")</p>
+        <h2 class="fs-4">@Model.Booking.Travel.Title</h2>
+        <p>@Model.Booking.Travel.Destination</p>
+        <p>Travel dates: @Model.Booking.Travel.StartDate.ToString("dd.MM.yyyy") – @Model.Booking.Travel.EndDate.ToString("dd.MM.yyyy")</p>
+        <p>Passengers: @Model.Booking.PersonCount</p>
+        <p class="fs-4">Total price: @Model.Booking.TotalPrice.ToString("0.00") €</p>
+        <h2 class="fs-5">Travellers</h2>
+        @if (Model.Booking.Travellers.Any())
+        {
+            <ul>
+                @foreach (var traveller in Model.Booking.Travellers.OrderBy(t => t.Id))
+                {
+                    <li>@traveller.FirstName @traveller.LastName — @traveller.DateOfBirth.ToString("dd.MM.yyyy")</li>
+                }
+            </ul>
+        }
+        else
+        {
+            <p>No traveller information has been provided.</p>
+        }
+    </div>
+    @if (Model.CanConfirm)
+    {
+        <form method="post" asp-page-handler="Confirm" asp-route-id="@Model.Booking.Id" class="mb-4">
+            <button type="submit" class="btn btn-success">Confirm Booking</button>
+        </form>
+    }
+    <a asp-page="/Admin/Bookings/Index" class="btn btn-outline-primary">Back to Admin Bookings</a>
+</div></div>

@@ -1,0 +1,35 @@
+@page
+@model TravelBookingSystem.Pages.Bookings.IndexModel
+@{
+    ViewData["Title"] = "My Bookings";
+}
+<div class="my-4">
+    <h1 class="fw-bold">My Bookings</h1>
+    @if (!Model.Bookings.Any())
+    {
+        <div class="alert alert-info mt-4">
+            <p>You don't have any bookings yet. Find your next trip in our travel catalog.</p>
+            <a asp-page="/Travels/Index" class="btn btn-primary">Browse Travels</a>
+        </div>
+    }
+    <div class="row g-4 mt-1">
+        @foreach (var booking in Model.Bookings)
+        {
+            <div class="col-lg-6">
+                <div class="card h-100 shadow-sm"><div class="card-body">
+                    <div class="d-flex justify-content-between gap-2">
+                        <h2 class="fs-4">@booking.Travel.Title</h2>
+                        <span class="badge bg-primary align-self-start">@booking.Status</span>
+                    </div>
+                    <p>@booking.Travel.Destination</p>
+                    <p>Travel dates: @booking.Travel.StartDate.ToString("dd.MM.yyyy") – @booking.Travel.EndDate.ToString("dd.MM.yyyy")</p>
+                    <p>Booking reference: <strong>@booking.BookingNumber</strong></p>
+                    <p>Passengers: @booking.PersonCount</p>
+                    <p>Total price: @booking.TotalPrice.ToString("0.00") €</p>
+                    <p>Booking created: @booking.CreatedAt.ToLocalTime().ToString("dd.MM.yyyy")</p>
+                    <a asp-page="/Bookings/Details" asp-route-id="@booking.Id" class="btn btn-primary">View Details</a>
+                </div></div>
+            </div>
+        }
+    </div>
+</div>

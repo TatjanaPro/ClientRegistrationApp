@@ -5,6 +5,7 @@ using Microsoft.EntityFrameworkCore;
 using TravelBookingSystem.Contracts;
 using TravelBookingSystem.Data;
 using TravelBookingSystem.Models;
+using TravelBookingSystem.Services;
 
 namespace TravelBookingSystem.Controllers;
 
@@ -39,51 +40,7 @@ public sealed class TravelsController(ApplicationDbContext context) : Controller
         [FromQuery] BrowseTravelsQuery query,
         CancellationToken cancellationToken)
     {
-        var travels = Browsable();
-
-        if (!string.IsNullOrWhiteSpace(query.Search))
-        {
-            var search = query.Search.Trim();
-            travels = travels.Where(t =>
-                t.Title.Contains(search) || t.Destination.Contains(search));
-        }
-
-        if (!string.IsNullOrWhiteSpace(query.Destination))
-        {
-            var destination = query.Destination.Trim();
-            travels = travels.Where(t => t.Destination == destination);
-        }
-
-        if (!string.IsNullOrWhiteSpace(query.TravelType))
-        {
-            var travelType = query.TravelType.Trim();
-            travels = travels.Where(t => t.TravelType == travelType);
-        }
-
-        if (query.StartFrom is not null)
-        {
-            var startFrom = query.StartFrom.Value.Date;
-            travels = travels.Where(t => t.StartDate >= startFrom);
-        }
-
-        if (query.StartTo is not null)
-        {
-            // Inclusive of the whole "startTo" day.
-            var startBefore = query.StartTo.Value.Date.AddDays(1);
-            travels = travels.Where(t => t.StartDate < startBefore);
-        }
-
-        if (query.MinPrice is not null)
-        {
-            var minPrice = query.MinPrice.Value;
-            travels = travels.Where(t => t.PricePerPerson >= minPrice);
-        }
-
-        if (query.MaxPrice is not null)
-        {
-            var maxPrice = query.MaxPrice.Value;
-            travels = travels.Where(t => t.PricePerPerson <= maxPrice);
-        }
+        var travels = TravelCatalogQueries.Filter(Browsable(), query);
 
         var totalCount = await travels.CountAsync(cancellationToken);
 
@@ -116,11 +73,5 @@ public sealed class TravelsController(ApplicationDbContext context) : Controller
         return travel is null ? NotFound() : Ok(travel);
     }
 
-    private IQueryable<Travel> Browsable()
-    {
-        var today = DateTime.UtcNow.Date;
-        return _context.Travels
-            .AsNoTracking()
-            .Where(t => t.IsActive && t.StartDate >= today);
-    }
+    private IQueryable<Travel> Browsable() => TravelCatalogQueries.Upcoming(_context);
 }
