@@ -10,14 +10,8 @@ namespace TravelBookingSystem.Migrations
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
         {
-            migrationBuilder.AlterColumn<int>(
-                name: "Status",
-                table: "Bookings",
-                type: "int",
-                nullable: false,
-                oldClrType: typeof(string),
-                oldType: "longtext")
-                .OldAnnotation("MySql:CharSet", "utf8mb4");
+            // A later repair cannot run if this earlier conversion fails.
+            migrationBuilder.Sql(BookingRepairSqlV1.NormalizeLegacyStatuses, suppressTransaction: true);
 
             migrationBuilder.AlterColumn<string>(
                 name: "BookingNumber",

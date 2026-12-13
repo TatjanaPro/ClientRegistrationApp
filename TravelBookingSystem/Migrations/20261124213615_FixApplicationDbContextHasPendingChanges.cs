@@ -10,9 +10,8 @@ namespace TravelBookingSystem.Migrations
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
         {
-            migrationBuilder.DropColumn(
-                name: "PersonCount",
-                table: "Bookings");
+            // Preserve counts on upgrades. The forward repair handles databases
+            // which already ran the original DROP without guessing lost values.
 
             migrationBuilder.AlterColumn<string>(
                 name: "Status",
@@ -58,12 +57,7 @@ namespace TravelBookingSystem.Migrations
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
-            migrationBuilder.AddColumn<int>(
-                name: "PersonCount",
-                table: "Bookings",
-                type: "int",
-                nullable: false,
-                defaultValue: 0);
+            // Up no longer drops this column; never invent zero counts on rollback.
         }
     }
 }

@@ -12,8 +12,8 @@ namespace TravelBookingSystem.Migrations
                 name: "PersonCount",
                 table: "Bookings",
                 type: "int",
-                nullable: false,
-                defaultValue: 1);
+                // Missing legacy counts require review, not an invented default.
+                nullable: true);
         }
 
         protected override void Down(MigrationBuilder migrationBuilder)

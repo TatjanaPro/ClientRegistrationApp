@@ -108,9 +108,12 @@ public sealed class AdminTravelTests
         return travel.Id;
     }
 
-    [Fact]
-    public async Task Admin_can_create_read_update_and_delete_a_travel()
+    [Theory]
+    [InlineData("lv-LV")]
+    [InlineData("en-US")]
+    public async Task Admin_can_create_read_update_and_delete_a_travel(string culture)
     {
+        using var cultureScope = new TestCultureScope(culture);
         using var factory = new RegistrationFactory();
         var (client, _) = await SignIn(factory, admin: true);
         using var _client = client;
