@@ -1,0 +1,65 @@
+﻿@page
+@model TravelBookingSystem.Pages.Admin.IndexModel
+
+@{
+    ViewData["Title"] = "Admin Dashboard";
+}
+
+<div class="container mt-5">
+
+    <div class="mb-4">
+        <h1 class="fw-bold">Admin Dashboard</h1>
+        <p class="text-muted">
+            Manage your travel booking system.
+        </p>
+    </div>
+
+    <div class="row g-4">
+
+        <div class="col-md-4">
+            <div class="card shadow-sm h-100">
+                <div class="card-body">
+                    <h5 class="card-title">Travels</h5>
+                    <p class="card-text text-muted">
+                        Manage available travel offers.
+                    </p>
+                    <a href="/Admin/Travels"
+                       class="btn btn-primary">
+                        Manage Travels
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card shadow-sm h-100">
+                <div class="card-body">
+                    <h5 class="card-title">Bookings</h5>
+                    <p class="card-text text-muted">
+                        View and manage customer bookings.
+                    </p>
+                    <a href="/Admin/Bookings"
+                       class="btn btn-primary">
+                        Manage Bookings
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card shadow-sm h-100">
+                <div class="card-body">
+                    <h5 class="card-title">Customers</h5>
+                    <p class="card-text text-muted">
+                        View registered customers.
+                    </p>
+                    <a href="/Admin/Customers"
+                       class="btn btn-primary">
+                        Manage Customers
+                    </a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>

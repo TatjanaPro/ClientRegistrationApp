@@ -42,6 +42,9 @@ builder.Services.ConfigureApplicationCookie(options =>
     options.Cookie.HttpOnly = true;
     options.Cookie.SecurePolicy = CookieSecurePolicy.Always;
     options.Cookie.SameSite = SameSiteMode.Lax;
+
+    //options.LoginPath = "/Login";
+    //options.AccessDeniedPath = "/Login";
 });
 
 // Configure antiforgery
@@ -67,6 +70,7 @@ builder.Services.AddScoped<BookingService>();
 
 // Add controllers and OpenAPI
 builder.Services.AddControllers();
+builder.Services.AddRazorPages();
 builder.Services.AddOpenApi();
 
 var app = builder.Build();
@@ -84,6 +88,7 @@ app.UseAuthorization();
 
 // Map API endpoints
 app.MapControllers();
+app.MapRazorPages();
 app.MapIdentityApi<ApplicationUser>();
 
 app.Run();

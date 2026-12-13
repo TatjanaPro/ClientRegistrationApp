@@ -1,0 +1,106 @@
+﻿@page
+@{
+    ViewData["Title"] = "Home";
+}
+
+<style>
+    .hero {
+        min-height: 480px;
+        display: flex;
+        align-items: center;
+        padding: 60px;
+        border-radius: 18px;
+        color: white;
+        background:
+            linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.45)),
+            url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e')
+            center/cover;
+    }
+
+    .hero-content {
+        max-width: 600px;
+    }
+
+    .hero h1 {
+        font-size: 48px;
+        font-weight: bold;
+        margin-bottom: 20px;
+    }
+
+    .hero p {
+        font-size: 18px;
+        margin-bottom: 25px;
+    }
+
+    .hero-button {
+        display: inline-block;
+        padding: 12px 28px;
+        background: #0d6efd;
+        color: white;
+        text-decoration: none;
+        border-radius: 8px;
+    }
+
+    .hero-button:hover {
+        background: #0b5ed7;
+        color: white;
+    }
+
+    .section-title {
+        margin-top: 45px;
+        margin-bottom: 20px;
+        font-weight: bold;
+    }
+</style>
+
+<div class="container mt-4">
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Discover Your Next Adventure</h1>
+
+            <p>
+                Explore amazing destinations and find the perfect
+                journey for your next unforgettable experience.
+            </p>
+
+            <a href="/Travels" class="hero-button">
+                Explore Travels
+            </a>
+        </div>
+    </section>
+
+    <h2 class="section-title">Why Choose Us?</h2>
+
+    <div class="row g-4">
+
+        <div class="col-md-4">
+            <div class="card h-100 p-3">
+                <h5>Beautiful Destinations</h5>
+                <p>
+                    Discover exciting destinations around the world.
+                </p>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card h-100 p-3">
+                <h5>Easy Booking</h5>
+                <p>
+                    Book your next trip quickly and conveniently.
+                </p>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card h-100 p-3">
+                <h5>Personal Account</h5>
+                <p>
+                    Manage your bookings and traveller information.
+                </p>
+            </div>
+        </div>
+
+    </div>
+
+</div>
